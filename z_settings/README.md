@@ -64,10 +64,11 @@ fi
 
 ## nodeの設定
 
-サプライチェーン攻撃対策に。
+- nvmを利用してバージョン切り替えできるように
+  - macならnodenvでもOK
+- nodeの一部設定を導入
 
 ```
-$ npm config set min-release-age 7 --global
+$ npm config set min-release-age 5 --global
 ```
-
-## 
+ 
