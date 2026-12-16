@@ -6,8 +6,8 @@
 ### 実デバイス ###
 # 端末情報 
 tty #接続端末を表示する
-echo hello > /dev/tty　#現在の端末にデータを送る
-echo hello > /dev/pts/1　#1番の端末にデータを送る
+echo hello > /dev/tty #現在の端末にデータを送る
+echo hello > /dev/pts/1 #1番の端末にデータを送る
 
 
 ### ファイルディスクリプタ ###
@@ -28,11 +28,11 @@ seq 5 > /dev/null
 
 # 乱数生成 
 echo $RANDOM #16bitの乱数を生成
-echo head -c 8 /dev/random # 8文字の乱数を読み出す
-echo head -c 8 /dev/urandom # 8文字の疑似乱数を読み出す
+head -c 8 /dev/random | od -An -tx1 # 8バイトの乱数を読み出す
+head -c 8 /dev/urandom | od -An -tx1 # 8バイトの疑似乱数を読み出す
 od -An -tu4 -N4 /dev/random # 10進数4バイトで表示(tu)、4バイト分を読み出す(N)
 
 
 ### proc
-# プロセスに関数する情報を保存する
+# プロセスに関する情報を保存する
 # /*todo*/

@@ -19,8 +19,8 @@ seq 5 | tac # 出力を逆順にする
 (echo c;echo a;echo a;) | uniq -c | sort -k2 | awk '{print $2 ":"  $1 "こ"}' # 数えて、2列目でソート
 
 # 文字を変換
-echo ABCdefGHI | sed -r 's/(ABC)[^G]+/\1\U\2/' # 小->大
-echo ABCdefGHI | sed -r 's/.+/\L\0/' # 小->大
+echo ABCdefGHI | sed -r 's/(ABC)([^G]+)/\1\U\2/' # 小->大
+echo ABCdefGHI | sed -r 's/.+/\L\0/' # 大->小
 echo ABCdefGHI | tr d-f D-F # 小->大
 
 # 差分を取る (入力はファイル)
@@ -28,7 +28,7 @@ diff <(echo 'abcde') <(echo 'abcdf')
 sdiff <(echo 'abcde') <(echo 'abcdf') # 左右に並べてくれる
 
 # 文字列を折り返す
-fmt -w 20 word_process/sample.txt
+fmt -w 20 sample.txt
 
 # 行数を調べる
 wc -l < sample.txt # ファイルの行数を数える
@@ -39,3 +39,6 @@ seq 10 | paste -sd ',' # -sで引数を横にする -d でつなぎ方を決め�
 
 # 文字幅を揃える
 ls | column -c 50 # cで1行の幅を設定して、それにあうように並べる
+
+# 単語ごとに改行する
+cat sample.txt | grep -oE '[^ ]+'

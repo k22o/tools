@@ -1,7 +1,7 @@
 # grepの種類 微妙に正規表現が違う
 echo '(test1|test2)' | grep '^(test1|test2)' # BRE (basic RE)
-echo 'abcdefg!!' | grep -E '!{2}' # ERE (extented RE)
-echo '(test1|test2)' | grep -P '^(test1|test2)' # ERE (Perl RE)
+echo 'abcdefg!!' | grep -E '!{2}' # ERE (extended RE)
+echo '(test1|test2)' | grep -P '^(test1|test2)' # PCRE (Perl compatible RE)
 
 # grepのoption
 echo 123 456 789 | grep -oE '[7-9]+' # o:マッチする部分のみを表示

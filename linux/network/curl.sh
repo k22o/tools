@@ -13,7 +13,7 @@ curl -v ${url} # 処理情報の詳細も表示に含める
 
 # メソッドを指定する
 # -X でメソッド、-d でデータを設定
-curl -X POST -d '{"id":"12", "number":"100"}' ${url2}　
+curl -X POST -d '{"id":"12", "number":"100"}' ${url2}
 
 # ヘッダーを設定する
 curl -X POST -H "Content-Type: application/json" -H 'Cache-Control: no-cache' -d '{"id":"12", "number":"100"}' ${url2} #ヘッダー一般

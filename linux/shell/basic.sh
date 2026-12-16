@@ -1,7 +1,7 @@
 ### 入出力
 # 0: 標準入力
 # 1: 標準出力
-# 1: 標準 エラー出力
+# 2: 標準エラー出力
 echo '1+1' | bc > output.txt # ファイルへの標準出力
 echo next_line >> output.txt # 入力の追加
 touch 2> error.txt # 標準エラー出力
@@ -11,13 +11,13 @@ seq 5 | tac # 逆順出力
 rm output.txt
 rm error.txt
 
-uniq -c < system.sh # 入力
+uniq -c < basic.sh # 入力
 
 
 ### sub shell
 (cd /dev/; ls) # ()内でシェルが完結する。 
 
-### place
+### ブレース展開
 echo {a,b,c}{1..4}
 
 
@@ -37,6 +37,11 @@ seq 100 | xargs -P$(nproc) echo > /dev/null # 並列稼働
 
 # bashの使い方
 ## 変数を受け取って、それを実行できる
-seq 4 | awk '{print "mkdir " ($1%2==0 ? mkdir "even_" : "odd_") $1}' | bash
+seq 4 | awk '{print "mkdir " ($1%2==0 ? "even_" : "odd_") $1}' | bash
 rmdir even*
 rmdir odd*
+
+
+### コマンド履歴
+history 10 # 直近n件のコマンドを返す
+history -d <番号> # 指定した番号の履歴を消す
