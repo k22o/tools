@@ -2,6 +2,7 @@
 
 SQL と、DB を使うアプリケーションを書くときの基準をまとめる。
 **[必須]** などの表記の意味は [前提](./README.md#前提) を参照する。
+ライブラリの選び方と使い方は、[Java での実装](./java.md) と [JavaScript / TypeScript での実装](./typescript.md) を参照する。
 
 ## 目次
 
